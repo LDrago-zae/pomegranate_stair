@@ -1,0 +1,88 @@
+{
+  "scene": "res://scenes/play/play_room.tscn",
+  "root": {
+    "type": "Node2D",
+    "name": "PlayRoom",
+    "script": "res://scripts/play/play_room.gd"
+  },
+  "ops": [
+    {
+      "op": "add",
+      "parent": ".",
+      "type": "Polygon2D",
+      "name": "Floor",
+      "props": {
+        "color": "Color(0.82, 0.82, 0.82, 1)",
+        "polygon": "PackedVector2Array([Vector2(-360, -640), Vector2(360, -640), Vector2(360, 640), Vector2(-360, 640)])"
+      }
+    },
+    {"op": "add", "parent": ".", "type": "StaticBody2D", "name": "Walls"},
+    {
+      "op": "add",
+      "parent": "Walls",
+      "type": "CollisionShape2D",
+      "name": "North",
+      "props": {
+        "position": [0, -620],
+        "shape": {"new": "RectangleShape2D", "size": [760, 40]}
+      }
+    },
+    {
+      "op": "add",
+      "parent": "Walls",
+      "type": "CollisionShape2D",
+      "name": "South",
+      "props": {
+        "position": [0, 620],
+        "shape": {"new": "RectangleShape2D", "size": [760, 40]}
+      }
+    },
+    {
+      "op": "add",
+      "parent": "Walls",
+      "type": "CollisionShape2D",
+      "name": "West",
+      "props": {
+        "position": [-380, 0],
+        "shape": {"new": "RectangleShape2D", "size": [40, 1280]}
+      }
+    },
+    {
+      "op": "add",
+      "parent": "Walls",
+      "type": "CollisionShape2D",
+      "name": "East",
+      "props": {
+        "position": [380, 0],
+        "shape": {"new": "RectangleShape2D", "size": [40, 1280]}
+      }
+    },
+    {
+      "op": "add",
+      "parent": ".",
+      "type": "CharacterBody2D",
+      "name": "Body",
+      "unique": true,
+      "props": {"position": [0, 160]}
+    },
+    {"op": "script", "node": "Body", "path": "res://scripts/play/body.gd"},
+    {
+      "op": "add",
+      "parent": "Body",
+      "type": "Polygon2D",
+      "name": "Marker",
+      "props": {
+        "color": "Color(0.15, 0.15, 0.15, 1)",
+        "polygon": "PackedVector2Array([Vector2(-24, -24), Vector2(24, -24), Vector2(24, 24), Vector2(-24, 24)])"
+      }
+    },
+    {
+      "op": "add",
+      "parent": "Body",
+      "type": "CollisionShape2D",
+      "name": "Shape",
+      "props": {"shape": {"new": "RectangleShape2D", "size": [48, 48]}}
+    },
+    {"op": "add", "parent": ".", "type": "Camera2D", "name": "Camera"}
+  ]
+}

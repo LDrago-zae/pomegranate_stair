@@ -1,0 +1,211 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Landscape · HUD Size &amp; Layout — Pomegranate Stair</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'plaster': '#F6E7D4',
+        'on-plaster': '#2A211C',
+        'plaster-warm': '#EFE0CE',
+        'on-plaster-warm': '#2A211C',
+        'plaster-bright': '#FEEFDB',
+        'on-plaster-bright': '#2A211C',
+        'plaster-lip': '#D2C4B2',
+        'terracotta': '#E07A4C',
+        'on-terracotta': '#2A211C',
+        'terracotta-deep': '#9A451B',
+        'on-terracotta-deep': '#FFFFFF',
+        'terracotta-tint': '#FFDBCD',
+        'pomegranate': '#C23B4A',
+        'on-pomegranate': '#FFFFFF',
+        'pomegranate-deep': '#8D1128',
+        'pomegranate-tint': '#FFDADA',
+        'sea-glass': '#3EAEA0',
+        'on-sea-glass': '#2A211C',
+        'sea-glass-deep': '#005048',
+        'on-sea-glass-deep': '#FFFFFF',
+        'sea-glass-tint': '#B4FFF2',
+        'laurel': '#7BA85A',
+        'on-laurel': '#2A211C',
+        'laurel-deep': '#3E6324',
+        'on-laurel-deep': '#FFFFFF',
+        'laurel-tint': '#E3F1D6',
+        'gold': '#E2B657',
+        'on-gold': '#2A211C',
+        'gold-deep': '#7A5908',
+        'gold-tint': '#FFF1CC',
+        'night-clay': '#2A211C',
+        'on-night-clay': '#F6E7D4',
+        'night-clay-muted': '#55433B',
+        'win-sky': '#F2C96B',
+        'on-win-sky': '#2A211C',
+        'surface': '#F6E7D4',
+        'on-surface': '#2A211C',
+        'primary': '#C23B4A',
+        'on-primary': '#FFFFFF',
+        'outline': '#B6A998',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'md': '18px',
+        'tile': '22px',
+        'lg': '22px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'page-margin': '16px',
+        'tap-min': '48px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Capriola"', 'sans-serif'],
+        'body': ['"Capriola"', 'sans-serif'],
+        'label': ['"Capriola"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-mono': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'knob-press': '140ms',
+        'tablet-flip': '240ms',
+        'arch-bounce': '280ms',
+      },
+      transitionDelay: {
+        'knob-press': '0ms',
+        'tablet-flip': '0ms',
+        'arch-bounce': '0ms',
+      },
+      transitionTimingFunction: {
+        'knob-press': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+        'tablet-flip': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+        'arch-bounce': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Capriola&amp;family=Fraunces:opsz,wght@9..144,700&amp;family=Space+Mono:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; vertical-align: middle; }</style>
+  <style>
+    .knob-clay { box-shadow: 0 4px 0 #2A211C; transition: transform 140ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 140ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .knob-clay:active { transform: translateY(2px); box-shadow: 0 2px 0 #2A211C; }
+    .tile-lip { box-shadow: 0 4px 0 #D2C4B2; }
+  </style>
+</head>
+<body class="bg-plaster text-on-plaster font-body m-0 p-0">
+  <div class="w-[844px] h-[390px] bg-plaster flex flex-col justify-between px-gutter-xl py-gutter-md overflow-hidden">
+    <header class="flex items-center justify-between">
+      <div class="flex items-center gap-gutter-md">
+        <a href="landscape-19-settings.html" aria-label="Back" class="knob-clay w-tap-min h-tap-min rounded-full bg-plaster-bright border-2 border-night-clay inline-flex items-center justify-center"><span class="material-symbols-outlined">arrow_back</span></a>
+        <div>
+          <h1 class="font-headline text-headline-lg text-on-plaster">HUD Size &amp; Layout</h1>
+          <span class="font-mono text-label-mono uppercase text-night-clay-muted">LANDSCAPE OVERLAY SCALE</span>
+        </div>
+      </div>
+      <a href="landscape-06-climb-hud.html" class="knob-clay min-h-tap-min px-gutter-xl rounded-full bg-pomegranate text-on-pomegranate border-2 border-night-clay font-label text-label-lg inline-flex items-center">Save layout</a>
+    </header>
+
+    <main class="grid grid-cols-12 gap-gutter-lg my-auto items-stretch">
+      <!-- Left: Live Landscape Overlay Preview -->
+      <section class="col-span-6 tile-lip rounded-tile bg-plaster-warm border-2 border-night-clay p-gutter-md flex flex-col justify-between min-h-[220px] overflow-hidden">
+        <div id="l-preview-top" class="flex items-center justify-between bg-plaster-bright border-2 border-night-clay rounded-full px-gutter-md py-gutter-xs transition-transform duration-150" style="transform-origin: top center;">
+          <div class="flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-pomegranate border border-night-clay"></span><span class="w-3 h-3 rounded-full bg-pomegranate border border-night-clay"></span><span class="px-1.5 rounded-full bg-gold border border-night-clay font-mono text-label-mono">12</span></div>
+          <span class="font-mono text-label-mono uppercase">REED SHORE</span>
+          <span class="w-6 h-6 rounded-full bg-laurel border border-night-clay inline-flex items-center justify-center"><span class="material-symbols-outlined text-body-md">pause</span></span>
+        </div>
+
+        <div class="text-center font-mono text-label-mono uppercase text-night-clay-muted">LIVE OVERLAY PREVIEW</div>
+
+        <div id="l-preview-controls" class="flex items-end justify-between transition-transform duration-150" style="transform-origin: bottom center;">
+          <div class="w-16 h-9 rounded-full bg-terracotta border-2 border-night-clay flex items-center justify-center font-mono text-label-mono">PAD</div>
+          <div class="flex items-end gap-1.5">
+            <span class="w-8 h-8 rounded-full bg-sea-glass border-2 border-night-clay"></span>
+            <span class="w-9 h-9 rounded-full bg-pomegranate border-2 border-night-clay"></span>
+            <span class="w-8 h-12 rounded-full bg-plaster-bright border-2 border-night-clay"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Scale Controls -->
+      <section class="col-span-6 flex flex-col justify-between gap-gutter-md">
+        <div class="rounded-tile bg-plaster-bright border-2 border-night-clay p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-headline text-headline-md">Knob scale</span>
+            <span id="l-knob-val" class="font-mono text-label-mono uppercase text-terracotta-deep">100%</span>
+          </div>
+          <div class="grid grid-cols-3 gap-gutter-sm">
+            <button type="button" data-knob="0.85" class="l-btn-knob knob-clay min-h-tap-min rounded-full bg-plaster-warm border-2 border-night-clay font-mono text-label-mono">85%</button>
+            <button type="button" data-knob="1" class="l-btn-knob knob-clay min-h-tap-min rounded-full bg-terracotta text-on-terracotta border-2 border-night-clay font-mono text-label-mono">100%</button>
+            <button type="button" data-knob="1.15" class="l-btn-knob knob-clay min-h-tap-min rounded-full bg-plaster-warm border-2 border-night-clay font-mono text-label-mono">115%</button>
+          </div>
+        </div>
+
+        <div class="rounded-tile bg-plaster-bright border-2 border-night-clay p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-headline text-headline-md">Top HUD size</span>
+            <span id="l-hud-val" class="font-mono text-label-mono uppercase text-sea-glass-deep">STANDARD</span>
+          </div>
+          <div class="grid grid-cols-3 gap-gutter-sm">
+            <button type="button" data-hud="0.85" data-label="COMPACT" class="l-btn-hud knob-clay min-h-tap-min rounded-full bg-plaster-warm border-2 border-night-clay font-mono text-label-mono">COMPACT</button>
+            <button type="button" data-hud="1" data-label="STANDARD" class="l-btn-hud knob-clay min-h-tap-min rounded-full bg-sea-glass text-on-sea-glass border-2 border-night-clay font-mono text-label-mono">STANDARD</button>
+            <button type="button" data-hud="1.12" data-label="LARGE" class="l-btn-hud knob-clay min-h-tap-min rounded-full bg-plaster-warm border-2 border-night-clay font-mono text-label-mono">LARGE</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="w-full flex justify-center" aria-hidden="true"><div class="w-32 h-1.5 rounded-full bg-night-clay"></div></footer>
+  </div>
+
+  <script>
+    (function () {
+      document.querySelectorAll('.l-btn-knob').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var scale = btn.getAttribute('data-knob');
+          document.getElementById('l-preview-controls').style.transform = 'scale(' + scale + ')';
+          document.getElementById('l-knob-val').textContent = Math.round(parseFloat(scale) * 100) + '%';
+          document.querySelectorAll('.l-btn-knob').forEach(function (b) { b.classList.remove('bg-terracotta', 'text-on-terracotta'); b.classList.add('bg-plaster-warm'); });
+          btn.classList.add('bg-terracotta', 'text-on-terracotta');
+          btn.classList.remove('bg-plaster-warm');
+        });
+      });
+
+      document.querySelectorAll('.l-btn-hud').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var scale = btn.getAttribute('data-hud');
+          document.getElementById('l-preview-top').style.transform = 'scale(' + scale + ')';
+          document.getElementById('l-hud-val').textContent = btn.getAttribute('data-label');
+          document.querySelectorAll('.l-btn-hud').forEach(function (b) { b.classList.remove('bg-sea-glass', 'text-on-sea-glass'); b.classList.add('bg-plaster-warm'); });
+          btn.classList.add('bg-sea-glass', 'text-on-sea-glass');
+          btn.classList.remove('bg-plaster-warm');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

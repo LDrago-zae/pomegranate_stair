@@ -1,0 +1,29 @@
+---
+description: Flutter owns the app shell and save. Godot owns the 2D playfield. JSON is the only contract.
+alwaysApply: true
+---
+
+# Engine split
+
+Flutter never simulates the playfield. Godot never shows a shop, stores a price, or writes the save.
+
+- Flutter: screens, navigation, inventory, currencies, ads, purchases, settings, Drift save.
+- Godot: movement, physics, animation, particles, hit stop. GDScript 2.0, static types, 2D, Mobile renderer. No C#.
+- Contract: JSON only. See `contracts/bridge.md`. Commands go Flutter to Godot. Events come back.
+- One autoload, `scripts/bridge/godot_bridge.gd`. Feature scripts call that autoload only.
+- Mount Godot once. Hide it under other routes. Do not dispose it between levels. Hot restart blanks the view.
+- During play the Godot view is full screen. Flutter sheets only on pause, fail, and win. Do not put touch targets over the view.
+- Android view: `flutter_godot` 0.0.3. iOS: the Swift spike is unproven. Show the "iOS embed not proven" panel until a device runs one scene.
+- No accounts, Nakama, Photon, or REST in this setup. Ads only on Flutter routes between levels.
+
+```dart
+ref.read(godotBridgeProvider.notifier).send(
+  const BridgeCommand.startLevel(levelId: placeholderLevelId),
+);
+```
+
+```gdscript
+# Feature script. Talk to the autoload, never to the Flutter singleton.
+var bridge := get_node(^"/root/GodotBridge") as GodotBridgeNode
+bridge.report_cleared(level_id)
+```

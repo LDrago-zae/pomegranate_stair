@@ -1,0 +1,349 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lumen Evolution &amp; Duos — Pomegranate Stair</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'plaster': '#F6E7D4',
+        'on-plaster': '#2A211C',
+        'plaster-warm': '#EFE0CE',
+        'on-plaster-warm': '#2A211C',
+        'plaster-bright': '#FEEFDB',
+        'on-plaster-bright': '#2A211C',
+        'plaster-lip': '#D2C4B2',
+        'terracotta': '#E07A4C',
+        'on-terracotta': '#2A211C',
+        'terracotta-deep': '#9A451B',
+        'on-terracotta-deep': '#FFFFFF',
+        'terracotta-tint': '#FFDBCD',
+        'pomegranate': '#C23B4A',
+        'on-pomegranate': '#FFFFFF',
+        'pomegranate-deep': '#8D1128',
+        'pomegranate-tint': '#FFDADA',
+        'sea-glass': '#3EAEA0',
+        'on-sea-glass': '#2A211C',
+        'sea-glass-deep': '#005048',
+        'on-sea-glass-deep': '#FFFFFF',
+        'sea-glass-tint': '#B4FFF2',
+        'laurel': '#7BA85A',
+        'on-laurel': '#2A211C',
+        'laurel-deep': '#3E6324',
+        'on-laurel-deep': '#FFFFFF',
+        'laurel-tint': '#E3F1D6',
+        'gold': '#E2B657',
+        'on-gold': '#2A211C',
+        'gold-deep': '#7A5908',
+        'gold-tint': '#FFF1CC',
+        'night-clay': '#2A211C',
+        'on-night-clay': '#F6E7D4',
+        'night-clay-muted': '#55433B',
+        'win-sky': '#F2C96B',
+        'on-win-sky': '#2A211C',
+        'surface': '#F6E7D4',
+        'on-surface': '#2A211C',
+        'primary': '#C23B4A',
+        'on-primary': '#FFFFFF',
+        'outline': '#B6A998',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'md': '18px',
+        'tile': '22px',
+        'lg': '22px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'page-margin': '16px',
+        'tap-min': '48px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Capriola"', 'sans-serif'],
+        'body': ['"Capriola"', 'sans-serif'],
+        'label': ['"Capriola"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-mono': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'knob-press': '140ms',
+        'tablet-flip': '240ms',
+        'arch-bounce': '280ms',
+      },
+      transitionDelay: {
+        'knob-press': '0ms',
+        'tablet-flip': '0ms',
+        'arch-bounce': '0ms',
+      },
+      transitionTimingFunction: {
+        'knob-press': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+        'tablet-flip': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+        'arch-bounce': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Capriola&amp;family=Fraunces:opsz,wght@9..144,700&amp;family=Space+Mono:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+  <style>
+    .knob-clay {
+      box-shadow: 0 4px 0 #2A211C;
+      transition: transform 140ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 140ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .knob-clay:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #2A211C;
+    }
+    .tile-lip {
+      box-shadow: 0 4px 0 #D2C4B2;
+    }
+    @keyframes propBounce {
+      0% { transform: translateY(0) scale(1); }
+      40% { transform: translateY(-16px) scale(1.06); }
+      100% { transform: translateY(0) scale(1); }
+    }
+    .prop-bounce {
+      animation: propBounce 380ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+  </style>
+</head>
+<body class="bg-plaster text-on-plaster font-body m-0 p-0">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-plaster-warm flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Status Bar + Header -->
+    <header class="px-gutter-lg pt-gutter-sm pb-gutter-sm bg-plaster-bright border-b-2 border-night-clay">
+      <div class="flex items-center justify-between mb-gutter-xs">
+        <span class="font-mono text-label-mono text-on-plaster tabular-nums" data-design-text-token="label-mono">9:41</span>
+        <div class="flex items-center gap-gutter-xs text-on-plaster" aria-hidden="true">
+          <span class="material-symbols-outlined text-body-md">signal_cellular_alt</span>
+          <span class="material-symbols-outlined text-body-md">wifi</span>
+          <span class="material-symbols-outlined text-body-md">battery_full</span>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <a href="../02-root-house/TheRootHouse.html" aria-label="Back to The Root House" class="knob-clay w-12 min-h-tap-min rounded-full bg-plaster text-on-plaster border-2 border-night-clay inline-flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined">arrow_back</span>
+        </a>
+        <div class="flex-1">
+          <span class="font-mono text-label-mono uppercase text-night-clay-muted" data-design-text-token="label-mono">CHARM &amp; DUO PERKS</span>
+          <h1 class="font-headline text-headline-md text-on-plaster" data-design-text-token="headline-md">Lumen Evolution</h1>
+        </div>
+        <span id="spark-tally" class="px-gutter-md py-gutter-xs rounded-full bg-gold text-on-gold border-2 border-night-clay font-mono text-label-mono uppercase tabular-nums inline-flex items-center gap-gutter-xs shrink-0">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">bolt</span>
+          <span id="spark-val" data-design-text-token="label-mono">12</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- Evolution Stage Selector -->
+    <nav aria-label="Evolution stages" class="px-gutter-lg pt-gutter-md">
+      <div class="grid grid-cols-3 gap-gutter-xs bg-plaster border-2 border-night-clay rounded-full p-gutter-xs">
+        <button type="button" data-tier="1" class="tier-btn min-h-tap-min rounded-full bg-terracotta text-on-terracotta border-2 border-night-clay font-label text-label-lg px-gutter-xs">
+          <span data-design-text-token="label-lg">Charm</span>
+        </button>
+        <button type="button" data-tier="2" class="tier-btn min-h-tap-min rounded-full bg-plaster text-night-clay-muted border-2 border-plaster font-label text-label-lg px-gutter-xs">
+          <span data-design-text-token="label-lg">Brazier</span>
+        </button>
+        <button type="button" data-tier="3" class="tier-btn min-h-tap-min rounded-full bg-plaster text-night-clay-muted border-2 border-plaster font-label text-label-lg px-gutter-xs">
+          <span data-design-text-token="label-lg">Crown</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Main Showcase: Hero Transformation + Interactive Prop + Kiln Duo -->
+    <main class="flex-1 px-gutter-lg py-gutter-md flex flex-col gap-gutter-md justify-between">
+      <!-- Interactive Stage Card -->
+      <section id="evo-stage" class="rounded-tile bg-terracotta-tint border-2 border-night-clay p-gutter-md flex flex-col justify-between gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span id="region-badge" class="px-gutter-sm py-gutter-xs rounded-full bg-plaster-bright border-2 border-night-clay font-mono text-label-mono uppercase text-on-plaster" data-design-text-token="label-mono">REED SHORE · 0–1 BOONS</span>
+          <span id="form-tag" class="font-mono text-label-mono uppercase text-on-plaster" data-design-text-token="label-mono">FORM I</span>
+        </div>
+
+        <div class="flex items-end justify-between px-gutter-sm py-gutter-xs">
+          <!-- Evolving Lumen SVG -->
+          <div id="lumen-wrap" class="flex flex-col items-center gap-gutter-xs">
+            <svg id="lumen-svg" width="96" height="96" viewBox="0 0 96 96" fill="none" aria-label="Lumen form">
+              <path d="M48 12C56 22 61 30 56 39C53 44 43 44 40 39C35 30 40 22 48 12Z" fill="#E2B657" stroke="#2A211C" stroke-width="2.5"></path>
+              <rect x="26" y="40" width="44" height="42" rx="18" fill="#E07A4C" stroke="#2A211C" stroke-width="2.5"></rect>
+              <circle cx="40" cy="58" r="3" fill="#2A211C"></circle>
+              <circle cx="56" cy="58" r="3" fill="#2A211C"></circle>
+              <path d="M44 66C46 68 50 68 52 66" stroke="#2A211C" stroke-width="2.5" stroke-linecap="round"></path>
+            </svg>
+            <span id="lumen-title" class="font-headline text-headline-md text-on-plaster" data-design-text-token="headline-md">Clay Charm</span>
+          </div>
+
+          <!-- Interactive Region Prop -->
+          <div class="flex flex-col items-center gap-gutter-xs">
+            <div id="prop-visual" class="w-20 h-20 rounded-tile bg-plaster-bright border-2 border-night-clay flex items-center justify-center">
+              <span id="prop-icon" class="material-symbols-outlined text-display-lg text-terracotta-deep" data-original-icon="vase">circle</span>
+            </div>
+            <button id="btn-prop" type="button" class="knob-clay min-h-tap-min px-gutter-md rounded-full bg-gold text-on-gold border-2 border-night-clay font-label text-label-lg">
+              <span id="prop-cta" data-design-text-token="label-lg">Strike Jar</span>
+            </button>
+          </div>
+        </div>
+
+        <p id="prop-feedback" class="font-mono text-label-mono uppercase text-on-plaster bg-plaster-bright border-2 border-night-clay rounded-DEFAULT px-gutter-sm py-gutter-xs text-center" data-design-text-token="label-mono">
+          TAP PROP TO TEST REGION INTERACTION
+        </p>
+      </section>
+
+      <!-- Unlocked Kiln Duo / Perk Card -->
+      <article class="tile-lip rounded-tile bg-plaster-bright border-2 border-night-clay p-gutter-md flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span id="duo-pill" class="px-gutter-sm py-gutter-xs rounded-full bg-terracotta-tint border-2 border-night-clay font-mono text-label-mono uppercase text-on-plaster" data-design-text-token="label-mono">BASE KIT</span>
+          <span id="duo-pair" class="font-mono text-label-mono uppercase text-night-clay-muted" data-design-text-token="label-mono">NO DUO YET</span>
+        </div>
+        <h2 id="duo-title" class="font-headline text-headline-md text-on-plaster" data-design-text-token="headline-md">3-Hit Clay Spear &amp; Single Dash</h2>
+        <p id="duo-desc" class="text-body-md text-on-plaster text-pretty" data-design-text-token="body-md">
+          Shatter clay jars across Reed Shore for bonus Sparks before picking your first patron tablet.
+        </p>
+      </article>
+    </main>
+
+    <!-- Bottom CTA + Home Indicator -->
+    <footer class="px-gutter-lg pb-gutter-sm pt-gutter-xs flex flex-col items-center gap-gutter-sm">
+      <a href="../06-climb-hud/ClimbHUD.html" class="knob-clay w-full min-h-tap-min rounded-full bg-pomegranate text-on-pomegranate border-2 border-night-clay font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm">
+        <span class="material-symbols-outlined" aria-hidden="true">play_arrow</span>
+        <span data-design-text-token="label-lg">Test Form in Live Climb</span>
+      </a>
+      <div class="w-32 h-1.5 rounded-full bg-night-clay" aria-hidden="true"></div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var TIERS = {
+        1: {
+          region: 'REED SHORE · 0–1 BOONS',
+          formTag: 'FORM I',
+          bgClass: 'bg-terracotta-tint',
+          title: 'Clay Charm',
+          propIcon: 'vase',
+          propIconColor: 'text-terracotta-deep',
+          propCta: 'Strike Jar',
+          propMsg: 'JAR SHATTERED! +4 SPARKS POPPED',
+          duoPill: 'BASE KIT',
+          duoPillBg: 'bg-terracotta-tint',
+          duoPair: 'NO DUO YET',
+          duoTitle: '3-Hit Clay Spear & Single Dash',
+          duoDesc: 'Shatter clay jars across Reed Shore for bonus Sparks before picking your first patron tablet.',
+          svg: '<path d="M48 12C56 22 61 30 56 39C53 44 43 44 40 39C35 30 40 22 48 12Z" fill="#E2B657" stroke="#2A211C" stroke-width="2.5"/><rect x="26" y="40" width="44" height="42" rx="18" fill="#E07A4C" stroke="#2A211C" stroke-width="2.5"/><circle cx="40" cy="58" r="3" fill="#2A211C"/><circle cx="56" cy="58" r="3" fill="#2A211C"/><path d="M44 66C46 68 50 68 52 66" stroke="#2A211C" stroke-width="2.5" stroke-linecap="round"/>'
+        },
+        2: {
+          region: 'OLIVE DARK · 2 BOONS',
+          formTag: 'FORM II',
+          bgClass: 'bg-sea-glass-tint',
+          title: 'Laurel Brazier',
+          propIcon: 'light',
+          propIconColor: 'text-sea-glass-deep',
+          propCta: 'Ignite Lantern',
+          propMsg: 'LANTERN DROPPED! WARM SPLASH LIT DARKNESS',
+          duoPill: 'KILN DUO',
+          duoPillBg: 'bg-sea-glass-tint',
+          duoPair: 'BRAND + GALE',
+          duoTitle: 'Sea-Glass Spark',
+          duoDesc: 'Dashing leaves crackling ember-rings on the stone, and hanging oil lanterns ignite on contact.',
+          svg: '<path d="M48 8C58 20 64 29 58 39C54 45 42 45 38 39C32 29 38 20 48 8Z" fill="#E2B657" stroke="#2A211C" stroke-width="2.5"/><path d="M22 44C28 38 36 38 48 38C60 38 68 38 74 44" stroke="#7BA85A" stroke-width="6" stroke-linecap="round"/><rect x="25" y="42" width="46" height="40" rx="18" fill="#3EAEA0" stroke="#2A211C" stroke-width="2.5"/><circle cx="40" cy="60" r="3" fill="#2A211C"/><circle cx="56" cy="60" r="3" fill="#2A211C"/><path d="M43 68C46 71 50 71 53 68" stroke="#2A211C" stroke-width="2.5" stroke-linecap="round"/>'
+        },
+        3: {
+          region: 'KILN STAIRS · 3+ BOONS',
+          formTag: 'FORM III',
+          bgClass: 'bg-pomegranate-tint',
+          title: 'Pomegranate Crown',
+          propIcon: 'air',
+          propIconColor: 'text-pomegranate-deep',
+          propCta: 'Ride Vent',
+          propMsg: 'STEAM UPDRAFT! +2M AIR LAUNCH + HEAL SEED',
+          duoPill: 'KILN DUO',
+          duoPillBg: 'bg-pomegranate-tint',
+          duoPair: 'GROVE + DAWN',
+          duoTitle: 'Sunlit Seed',
+          duoDesc: 'Every 6th strike sprouts a healing pomegranate seed. Kiln steam vents launch Lumen high above hazards.',
+          svg: '<circle cx="48" cy="48" r="40" fill="#FFF1CC" stroke="#E2B657" stroke-width="2" stroke-dasharray="6 4"/><path d="M48 6C60 18 65 28 59 38C55 44 41 44 37 38C31 28 36 18 48 6Z" fill="#F2C96B" stroke="#2A211C" stroke-width="2.5"/><path d="M30 39L36 28L48 35L60 28L66 39H30Z" fill="#E2B657" stroke="#2A211C" stroke-width="2.5" stroke-linejoin="round"/><rect x="24" y="40" width="48" height="42" rx="18" fill="#C23B4A" stroke="#2A211C" stroke-width="2.5"/><circle cx="40" cy="59" r="3" fill="#FFFFFF"/><circle cx="56" cy="59" r="3" fill="#FFFFFF"/><path d="M43 68C46 71 50 71 53 68" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>'
+        }
+      };
+
+      var activeTier = 1;
+      var sparks = 12;
+
+      function renderTier() {
+        var t = TIERS[activeTier];
+        var stage = document.getElementById('evo-stage');
+        stage.className = 'rounded-tile border-2 border-night-clay p-gutter-md flex flex-col justify-between gap-gutter-sm ' + t.bgClass;
+        document.getElementById('region-badge').textContent = t.region;
+        document.getElementById('form-tag').textContent = t.formTag;
+        document.getElementById('lumen-svg').innerHTML = t.svg;
+        document.getElementById('lumen-title').textContent = t.title;
+        var iconEl = document.getElementById('prop-icon');
+        iconEl.textContent = t.propIcon;
+        iconEl.className = 'material-symbols-outlined text-display-lg ' + t.propIconColor;
+        document.getElementById('prop-cta').textContent = t.propCta;
+        document.getElementById('prop-feedback').textContent = 'TAP PROP TO TEST REGION INTERACTION';
+
+        var duoPill = document.getElementById('duo-pill');
+        duoPill.textContent = t.duoPill;
+        duoPill.className = 'px-gutter-sm py-gutter-xs rounded-full border-2 border-night-clay font-mono text-label-mono uppercase text-on-plaster ' + t.duoPillBg;
+        document.getElementById('duo-pair').textContent = t.duoPair;
+        document.getElementById('duo-title').textContent = t.duoTitle;
+        document.getElementById('duo-desc').textContent = t.duoDesc;
+
+        document.querySelectorAll('.tier-btn').forEach(function (btn) {
+          var isMe = Number(btn.getAttribute('data-tier')) === activeTier;
+          btn.className = isMe
+            ? 'tier-btn min-h-tap-min rounded-full bg-terracotta text-on-terracotta border-2 border-night-clay font-label text-label-lg px-gutter-xs'
+            : 'tier-btn min-h-tap-min rounded-full bg-plaster text-night-clay-muted border-2 border-plaster font-label text-label-lg px-gutter-xs';
+        });
+      }
+
+      document.querySelectorAll('.tier-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeTier = Number(btn.getAttribute('data-tier'));
+          renderTier();
+        });
+      });
+
+      document.getElementById('btn-prop').addEventListener('click', function () {
+        var wrap = document.getElementById('lumen-wrap');
+        wrap.classList.remove('prop-bounce');
+        void wrap.offsetWidth;
+        wrap.classList.add('prop-bounce');
+
+        sparks += 4;
+        document.getElementById('spark-val').textContent = String(sparks);
+        document.getElementById('prop-feedback').textContent = TIERS[activeTier].propMsg;
+      });
+
+      renderTier();
+    })();
+  </script>
+
+
+</body></html>
