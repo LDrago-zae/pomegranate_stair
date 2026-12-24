@@ -8,18 +8,21 @@ part of 'play_notifier.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
+/// Where the current climb stands, as Flutter sees it.
 
 @ProviderFor(Play)
 final playProvider = PlayProvider._();
 
+/// Where the current climb stands, as Flutter sees it.
 final class PlayProvider extends $NotifierProvider<Play, PlayState> {
+  /// Where the current climb stands, as Flutter sees it.
   PlayProvider._()
     : super(
         from: null,
         argument: null,
         retry: null,
         name: r'playProvider',
-        isAutoDispose: true,
+        isAutoDispose: false,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
@@ -40,7 +43,9 @@ final class PlayProvider extends $NotifierProvider<Play, PlayState> {
   }
 }
 
-String _$playHash() => r'057aa3dd21c97e46d46b6ca9a5c94d94ba3951f6';
+String _$playHash() => r'afc425cfa4e7717e7a33d0edee9560f32a63ad15';
+
+/// Where the current climb stands, as Flutter sees it.
 
 abstract class _$Play extends $Notifier<PlayState> {
   PlayState build();

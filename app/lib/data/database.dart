@@ -4,8 +4,19 @@ import 'package:drift_flutter/drift_flutter.dart';
 
 part 'database.g.dart';
 
-/// On-device save. Flutter is the only writer. Version 1 has no tables.
-@DriftDatabase()
+/// One row, id 0.
+class Settings extends Table {
+  IntColumn get id => integer().withDefault(const Constant(0))();
+  BoolColumn get sound => boolean().withDefault(const Constant(true))();
+  BoolColumn get haptics => boolean().withDefault(const Constant(true))();
+  BoolColumn get reduceMotion => boolean().withDefault(const Constant(false))();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
+/// On-device save. Flutter is the only writer.
+@DriftDatabase(tables: [Settings])
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.executor);
 
@@ -14,5 +25,14 @@ class AppDatabase extends _$AppDatabase {
   factory AppDatabase.memory() => AppDatabase(NativeDatabase.memory());
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
+
+  @override
+  MigrationStrategy get migration => MigrationStrategy(
+    onUpgrade: (m, from, to) async {
+      if (from < 2) {
+        await m.createTable(settings);
+      }
+    },
+  );
 }

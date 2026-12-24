@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$PlayState {
 
- BridgeEvent? get lastEvent;
+ PlayPhase get phase; int get sparks;
 /// Create a copy of PlayState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -27,20 +27,20 @@ $PlayStateCopyWith<PlayState> get copyWith => _$PlayStateCopyWithImpl<PlayState>
 @override
 bool operator ==(Object other) {
   final _this = this as PlayState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PlayState&&(identical(other.lastEvent, _this.lastEvent) || other.lastEvent == _this.lastEvent));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PlayState&&(identical(other.phase, _this.phase) || other.phase == _this.phase)&&(identical(other.sparks, _this.sparks) || other.sparks == _this.sparks));
 }
 
 
 @override
 int get hashCode {
   final _this = this as PlayState;
-  return Object.hash(runtimeType,_this.lastEvent);
+  return Object.hash(runtimeType,_this.phase,_this.sparks);
 }
 
 @override
 String toString() {
   final _this = this as PlayState;
-  return 'PlayState(lastEvent: ${_this.lastEvent})';
+  return 'PlayState(phase: ${_this.phase}, sparks: ${_this.sparks})';
 }
 
 
@@ -51,11 +51,11 @@ abstract mixin class $PlayStateCopyWith<$Res>  {
   factory $PlayStateCopyWith(PlayState value, $Res Function(PlayState) _then) = _$PlayStateCopyWithImpl;
 @useResult
 $Res call({
- BridgeEvent? lastEvent
+ PlayPhase phase, int sparks
 });
 
 
-$BridgeEventCopyWith<$Res>? get lastEvent;
+
 
 }
 /// @nodoc
@@ -68,25 +68,14 @@ class _$PlayStateCopyWithImpl<$Res>
 
 /// Create a copy of PlayState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? lastEvent = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? phase = null,Object? sparks = null,}) {
   return _then(PlayState(
-lastEvent: freezed == lastEvent ? _self.lastEvent : lastEvent // ignore: cast_nullable_to_non_nullable
-as BridgeEvent?,
+phase: null == phase ? _self.phase : phase // ignore: cast_nullable_to_non_nullable
+as PlayPhase,sparks: null == sparks ? _self.sparks : sparks // ignore: cast_nullable_to_non_nullable
+as int,
   ));
 }
-/// Create a copy of PlayState
-/// with the given fields replaced by the non-null parameter values.
-@override
-@pragma('vm:prefer-inline')
-$BridgeEventCopyWith<$Res>? get lastEvent {
-    if (_self.lastEvent == null) {
-    return null;
-  }
 
-  return $BridgeEventCopyWith<$Res>(_self.lastEvent!, (value) {
-    return _then(_self.copyWith(lastEvent: value));
-  });
-}
 }
 
 
@@ -168,10 +157,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( BridgeEvent? lastEvent)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( PlayPhase phase,  int sparks)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _PlayState() when $default != null:
-return $default(_that.lastEvent);case _:
+return $default(_that.phase,_that.sparks);case _:
   return orElse();
 
 }
@@ -189,10 +178,10 @@ return $default(_that.lastEvent);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( BridgeEvent? lastEvent)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( PlayPhase phase,  int sparks)  $default,) {final _that = this;
 switch (_that) {
 case _PlayState():
-return $default(_that.lastEvent);case _:
+return $default(_that.phase,_that.sparks);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -209,10 +198,10 @@ return $default(_that.lastEvent);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( BridgeEvent? lastEvent)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( PlayPhase phase,  int sparks)?  $default,) {final _that = this;
 switch (_that) {
 case _PlayState() when $default != null:
-return $default(_that.lastEvent);case _:
+return $default(_that.phase,_that.sparks);case _:
   return null;
 
 }
@@ -223,11 +212,12 @@ return $default(_that.lastEvent);case _:
 /// @nodoc
 
 
-class _PlayState extends PlayState {
-  const _PlayState({this.lastEvent}): super._();
+class _PlayState implements PlayState {
+  const _PlayState({this.phase = PlayPhase.starting, this.sparks = 0});
   
 
-@override final  BridgeEvent? lastEvent;
+@override@JsonKey() final  PlayPhase phase;
+@override@JsonKey() final  int sparks;
 
 /// Create a copy of PlayState
 /// with the given fields replaced by the non-null parameter values.
@@ -239,18 +229,18 @@ _$PlayStateCopyWith<_PlayState> get copyWith => __$PlayStateCopyWithImpl<_PlaySt
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PlayState&&(identical(other.lastEvent, lastEvent) || other.lastEvent == lastEvent));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PlayState&&(identical(other.phase, phase) || other.phase == phase)&&(identical(other.sparks, sparks) || other.sparks == sparks));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,lastEvent);
+    return Object.hash(runtimeType,phase,sparks);
 }
 
 @override
 String toString() {
-    return 'PlayState(lastEvent: $lastEvent)';
+    return 'PlayState(phase: $phase, sparks: $sparks)';
 }
 
 
@@ -261,11 +251,11 @@ abstract mixin class _$PlayStateCopyWith<$Res> implements $PlayStateCopyWith<$Re
   factory _$PlayStateCopyWith(_PlayState value, $Res Function(_PlayState) _then) = __$PlayStateCopyWithImpl;
 @override @useResult
 $Res call({
- BridgeEvent? lastEvent
+ PlayPhase phase, int sparks
 });
 
 
-@override $BridgeEventCopyWith<$Res>? get lastEvent;
+
 
 }
 /// @nodoc
@@ -278,26 +268,15 @@ class __$PlayStateCopyWithImpl<$Res>
 
 /// Create a copy of PlayState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? lastEvent = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? phase = null,Object? sparks = null,}) {
   return _then(_PlayState(
-lastEvent: freezed == lastEvent ? _self.lastEvent : lastEvent // ignore: cast_nullable_to_non_nullable
-as BridgeEvent?,
+phase: null == phase ? _self.phase : phase // ignore: cast_nullable_to_non_nullable
+as PlayPhase,sparks: null == sparks ? _self.sparks : sparks // ignore: cast_nullable_to_non_nullable
+as int,
   ));
 }
 
-/// Create a copy of PlayState
-/// with the given fields replaced by the non-null parameter values.
-@override
-@pragma('vm:prefer-inline')
-$BridgeEventCopyWith<$Res>? get lastEvent {
-    if (_self.lastEvent == null) {
-    return null;
-  }
 
-  return $BridgeEventCopyWith<$Res>(_self.lastEvent!, (value) {
-    return _then(_self.copyWith(lastEvent: value));
-  });
-}
 }
 
 // dart format on

@@ -15,30 +15,68 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$MetaState {
 
-
+ bool get sound; bool get haptics; bool get reduceMotion;
+/// Create a copy of MetaState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$MetaStateCopyWith<MetaState> get copyWith => _$MetaStateCopyWithImpl<MetaState>(this as MetaState, _$identity);
 
 
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is MetaState);
+  final _this = this as MetaState;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is MetaState&&(identical(other.sound, _this.sound) || other.sound == _this.sound)&&(identical(other.haptics, _this.haptics) || other.haptics == _this.haptics)&&(identical(other.reduceMotion, _this.reduceMotion) || other.reduceMotion == _this.reduceMotion));
 }
 
 
 @override
-int get hashCode => runtimeType.hashCode;
+int get hashCode {
+  final _this = this as MetaState;
+  return Object.hash(runtimeType,_this.sound,_this.haptics,_this.reduceMotion);
+}
 
 @override
 String toString() {
-    return 'MetaState()';
+  final _this = this as MetaState;
+  return 'MetaState(sound: ${_this.sound}, haptics: ${_this.haptics}, reduceMotion: ${_this.reduceMotion})';
 }
 
 
 }
 
 /// @nodoc
-class $MetaStateCopyWith<$Res>  {
-$MetaStateCopyWith(MetaState _, $Res Function(MetaState) __);
+abstract mixin class $MetaStateCopyWith<$Res>  {
+  factory $MetaStateCopyWith(MetaState value, $Res Function(MetaState) _then) = _$MetaStateCopyWithImpl;
+@useResult
+$Res call({
+ bool sound, bool haptics, bool reduceMotion
+});
+
+
+
+
+}
+/// @nodoc
+class _$MetaStateCopyWithImpl<$Res>
+    implements $MetaStateCopyWith<$Res> {
+  _$MetaStateCopyWithImpl(this._self, this._then);
+
+  final MetaState _self;
+  final $Res Function(MetaState) _then;
+
+/// Create a copy of MetaState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? sound = null,Object? haptics = null,Object? reduceMotion = null,}) {
+  return _then(MetaState(
+sound: null == sound ? _self.sound : sound // ignore: cast_nullable_to_non_nullable
+as bool,haptics: null == haptics ? _self.haptics : haptics // ignore: cast_nullable_to_non_nullable
+as bool,reduceMotion: null == reduceMotion ? _self.reduceMotion : reduceMotion // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
+}
+
 }
 
 
@@ -120,10 +158,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function()?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool sound,  bool haptics,  bool reduceMotion)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _MetaState() when $default != null:
-return $default();case _:
+return $default(_that.sound,_that.haptics,_that.reduceMotion);case _:
   return orElse();
 
 }
@@ -141,10 +179,10 @@ return $default();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function()  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool sound,  bool haptics,  bool reduceMotion)  $default,) {final _that = this;
 switch (_that) {
 case _MetaState():
-return $default();case _:
+return $default(_that.sound,_that.haptics,_that.reduceMotion);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -161,10 +199,10 @@ return $default();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function()?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool sound,  bool haptics,  bool reduceMotion)?  $default,) {final _that = this;
 switch (_that) {
 case _MetaState() when $default != null:
-return $default();case _:
+return $default(_that.sound,_that.haptics,_that.reduceMotion);case _:
   return null;
 
 }
@@ -176,32 +214,72 @@ return $default();case _:
 
 
 class _MetaState implements MetaState {
-  const _MetaState();
+  const _MetaState({this.sound = true, this.haptics = true, this.reduceMotion = false});
   
 
+@override@JsonKey() final  bool sound;
+@override@JsonKey() final  bool haptics;
+@override@JsonKey() final  bool reduceMotion;
 
-
+/// Create a copy of MetaState
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$MetaStateCopyWith<_MetaState> get copyWith => __$MetaStateCopyWithImpl<_MetaState>(this, _$identity);
 
 
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _MetaState);
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _MetaState&&(identical(other.sound, sound) || other.sound == sound)&&(identical(other.haptics, haptics) || other.haptics == haptics)&&(identical(other.reduceMotion, reduceMotion) || other.reduceMotion == reduceMotion));
 }
 
 
 @override
-int get hashCode => runtimeType.hashCode;
+int get hashCode {
+    return Object.hash(runtimeType,sound,haptics,reduceMotion);
+}
 
 @override
 String toString() {
-    return 'MetaState()';
+    return 'MetaState(sound: $sound, haptics: $haptics, reduceMotion: $reduceMotion)';
 }
 
 
 }
 
+/// @nodoc
+abstract mixin class _$MetaStateCopyWith<$Res> implements $MetaStateCopyWith<$Res> {
+  factory _$MetaStateCopyWith(_MetaState value, $Res Function(_MetaState) _then) = __$MetaStateCopyWithImpl;
+@override @useResult
+$Res call({
+ bool sound, bool haptics, bool reduceMotion
+});
 
 
+
+
+}
+/// @nodoc
+class __$MetaStateCopyWithImpl<$Res>
+    implements _$MetaStateCopyWith<$Res> {
+  __$MetaStateCopyWithImpl(this._self, this._then);
+
+  final _MetaState _self;
+  final $Res Function(_MetaState) _then;
+
+/// Create a copy of MetaState
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? sound = null,Object? haptics = null,Object? reduceMotion = null,}) {
+  return _then(_MetaState(
+sound: null == sound ? _self.sound : sound // ignore: cast_nullable_to_non_nullable
+as bool,haptics: null == haptics ? _self.haptics : haptics // ignore: cast_nullable_to_non_nullable
+as bool,reduceMotion: null == reduceMotion ? _self.reduceMotion : reduceMotion // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
+}
+
+
+}
 
 // dart format on

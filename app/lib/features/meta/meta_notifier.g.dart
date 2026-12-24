@@ -8,17 +8,14 @@ part of 'meta_notifier.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Save owner. Inventory, currencies, and settings land here.
-/// This slice only opens the empty database.
+/// Save owner. Settings live here; inventory and currencies will join them.
 
 @ProviderFor(Meta)
 final metaProvider = MetaProvider._();
 
-/// Save owner. Inventory, currencies, and settings land here.
-/// This slice only opens the empty database.
+/// Save owner. Settings live here; inventory and currencies will join them.
 final class MetaProvider extends $AsyncNotifierProvider<Meta, MetaState> {
-  /// Save owner. Inventory, currencies, and settings land here.
-  /// This slice only opens the empty database.
+  /// Save owner. Settings live here; inventory and currencies will join them.
   MetaProvider._()
     : super(
         from: null,
@@ -38,10 +35,9 @@ final class MetaProvider extends $AsyncNotifierProvider<Meta, MetaState> {
   Meta create() => Meta();
 }
 
-String _$metaHash() => r'3bff4ac4a10ae9507a7bb11f169a64433b0c815e';
+String _$metaHash() => r'1121850c0c7ef657a36700f66a5bc112eda7f7d8';
 
-/// Save owner. Inventory, currencies, and settings land here.
-/// This slice only opens the empty database.
+/// Save owner. Settings live here; inventory and currencies will join them.
 
 abstract class _$Meta extends $AsyncNotifier<MetaState> {
   FutureOr<MetaState> build();
