@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:placeholder_app/features/play/play_screen.dart';
+import 'package:placeholder_app/features/settings/settings_screen.dart';
 import 'package:placeholder_app/features/shell/home_screen.dart';
 import 'package:placeholder_app/features/shop/shop_screen.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -11,6 +12,7 @@ abstract final class Routes {
   static const home = '/';
   static const play = '/play';
   static const shop = '/shop';
+  static const settings = '/settings';
 }
 
 @Riverpod(keepAlive: true)
@@ -30,6 +32,10 @@ GoRouter appRouter(Ref ref) {
       GoRoute(
         path: Routes.shop,
         builder: (context, state) => const ShopScreen(),
+      ),
+      GoRoute(
+        path: Routes.settings,
+        builder: (context, state) => const SettingsScreen(),
       ),
     ],
   );

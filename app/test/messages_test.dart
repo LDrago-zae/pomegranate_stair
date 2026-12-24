@@ -22,6 +22,23 @@ void main() {
       {'command': 'apply_booster', 'booster_id': 'placeholder'},
     );
     expect(
+      jsonDecode(
+        encodeBridgeCommand(
+          const BridgeCommand.setOptions(
+            sound: true,
+            haptics: false,
+            reduceMotion: true,
+          ),
+        ),
+      ),
+      {
+        'command': 'set_options',
+        'sound': true,
+        'haptics': false,
+        'reduce_motion': true,
+      },
+    );
+    expect(
       jsonDecode(encodeBridgeCommand(const BridgeCommand.pause())),
       {'command': 'pause'},
     );
@@ -43,8 +60,12 @@ void main() {
       const BridgeEvent.ready(levelId: 'room_0'),
     );
     expect(
-      decodeBridgeEvent('{"event":"cleared","level_id":"room_0"}'),
-      const BridgeEvent.cleared(levelId: 'room_0'),
+      decodeBridgeEvent('{"event":"cleared","level_id":"room_0","sparks":3}'),
+      const BridgeEvent.cleared(levelId: 'room_0', sparks: 3),
+    );
+    expect(
+      decodeBridgeEvent('{"event":"pause_requested"}'),
+      const BridgeEvent.pauseRequested(),
     );
     expect(
       decodeBridgeEvent(

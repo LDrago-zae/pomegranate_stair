@@ -18,6 +18,14 @@ Key order does not matter. Godot's `JSON.stringify` sorts keys.
 {"command":"apply_booster","booster_id":"placeholder"}
 ```
 
+### set_options
+
+Sent before every `start_level`. Flutter stores these; Godot only applies them.
+
+```json
+{"command":"set_options","sound":true,"haptics":true,"reduce_motion":false}
+```
+
 ### pause
 
 ```json
@@ -36,6 +44,8 @@ Key order does not matter. Godot's `JSON.stringify` sorts keys.
 {"command":"set_skin","skin_id":"placeholder"}
 ```
 
+`start_level` also unpauses and resets the landing. Flutter resends it until `ready` arrives, because Godot drops commands sent before it has loaded.
+
 ## Events
 
 ### ready
@@ -49,7 +59,15 @@ Sent when a level command has been accepted.
 ### cleared
 
 ```json
-{"event":"cleared","level_id":"room_0"}
+{"event":"cleared","level_id":"room_0","sparks":3}
+```
+
+### pause_requested
+
+The pause knob was pressed. Godot has already paused; Flutter shows the sheet.
+
+```json
+{"event":"pause_requested"}
 ```
 
 ### failed
