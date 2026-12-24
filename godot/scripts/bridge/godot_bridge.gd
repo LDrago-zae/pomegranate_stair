@@ -5,6 +5,8 @@ extends Node
 ## Feature scripts call this autoload only. They never touch the Flutter singleton.
 
 signal event_emitted(payload: String)
+signal level_requested(level_id: String)
+signal options_changed(options: Dictionary)
 
 const _plugin_name: StringName = &"flutter_godot"
 const _incoming_signal: StringName = &"get_string"
@@ -36,13 +38,19 @@ func handle_command(raw: String) -> void:
 	var command_name := str(body.get("command", ""))
 	match command_name:
 		"start_level":
-			_emit({"event": "ready", "level_id": str(body.get("level_id", ""))})
+			var level_id := str(body.get("level_id", ""))
+			_set_paused(false)
+			level_requested.emit(level_id)
+			_emit({"event": "ready", "level_id": level_id})
 		"apply_booster":
 			_emit({
 				"event": "telemetry",
 				"name": "booster_applied",
 				"fields": {"booster_id": str(body.get("booster_id", ""))},
 			})
+		"set_options":
+			options_changed.emit(body)
+			_emit({"event": "telemetry", "name": "options_set", "fields": {}})
 		"pause":
 			_set_paused(true)
 			_emit({"event": "telemetry", "name": "paused", "fields": {}})
@@ -59,12 +67,20 @@ func handle_command(raw: String) -> void:
 			push_error("godot_bridge: unknown command %s" % command_name)
 
 
-func report_cleared(level_id: String) -> void:
-	_emit({"event": "cleared", "level_id": level_id})
+func report_cleared(level_id: String, sparks: int) -> void:
+	_emit({"event": "cleared", "level_id": level_id, "sparks": sparks})
 
 
 func report_failed(level_id: String, reason: String) -> void:
 	_emit({"event": "failed", "level_id": level_id, "reason": reason})
+
+
+## The pause knob. Flutter shows the sheet.
+func request_pause() -> void:
+	if get_tree().paused:
+		return
+	_set_paused(true)
+	_emit({"event": "pause_requested"})
 
 
 func _on_flutter_command(data: String) -> void:
@@ -72,9 +88,8 @@ func _on_flutter_command(data: String) -> void:
 
 
 func _set_paused(paused: bool) -> void:
-	var tree := get_tree()
-	if tree != null:
-		tree.paused = paused
+	if is_inside_tree():
+		get_tree().paused = paused
 
 
 func _emit(body: Dictionary) -> void:
