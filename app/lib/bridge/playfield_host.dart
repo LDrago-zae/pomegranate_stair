@@ -5,7 +5,14 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'playfield_host.g.dart';
 
-enum PlayfieldHost { android, ios, other }
+enum PlayfieldHost {
+  android,
+  ios,
+  other;
+
+  /// Whether this platform can show the Godot view.
+  bool get embedsGodot => this != other;
+}
 
 @Riverpod(keepAlive: true)
 PlayfieldHost playfieldHost(Ref ref) {
