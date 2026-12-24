@@ -273,11 +273,10 @@ packages:
   flutter_godot:
     dependency: "direct main"
     description:
-      name: flutter_godot
-      sha256: b1f183aad90505e9f00f2c69c4c34082252db52c9629a78a4743c5427f395d22
-      url: "https://pub.dev"
-    source: hosted
-    version: "0.0.3"
+      path: "../packages/flutter_godot"
+      relative: true
+    source: path
+    version: "0.0.3+godot4.7.2"
   flutter_lints:
     dependency: "direct dev"
     description:
