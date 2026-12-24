@@ -82,7 +82,9 @@ class _GodotRouteShellState extends State<_GodotRouteShell> {
   }
 
   String _readPath() {
-    return widget.router.routerDelegate.currentConfiguration.uri.path;
+    // The top match: `push` leaves the configuration's uri on the page below.
+    final matches = widget.router.routerDelegate.currentConfiguration;
+    return matches.isEmpty ? Routes.home : matches.last.matchedLocation;
   }
 
   @override

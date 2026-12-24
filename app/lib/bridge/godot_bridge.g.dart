@@ -41,7 +41,7 @@ final class GodotBridgeProvider
   }
 }
 
-String _$godotBridgeHash() => r'4d15c89fab3f619122a57a54b71fbe823cdc594b';
+String _$godotBridgeHash() => r'd67bc53359a7d5eca8c25475af8df638afab65c4';
 
 abstract class _$GodotBridge extends $Notifier<BridgeLinkState> {
   BridgeLinkState build();

@@ -24,6 +24,11 @@ class GodotBridge extends _$GodotBridge {
     return const BridgeLinkState();
   }
 
+  /// Godot can repeat an event word for word; listeners need each one.
+  @override
+  bool updateShouldNotify(BridgeLinkState previous, BridgeLinkState next) =>
+      true;
+
   void send(BridgeCommand command) {
     final json = encodeBridgeCommand(command);
     debugPrint('flutter_bridge command: $json');

@@ -56,12 +56,13 @@ extension BridgeCommandPatterns on BridgeCommand {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( StartLevel value)?  startLevel,TResult Function( ApplyBooster value)?  applyBooster,TResult Function( PauseCommand value)?  pause,TResult Function( ResumeCommand value)?  resume,TResult Function( SetSkin value)?  setSkin,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( StartLevel value)?  startLevel,TResult Function( ApplyBooster value)?  applyBooster,TResult Function( SetOptions value)?  setOptions,TResult Function( PauseCommand value)?  pause,TResult Function( ResumeCommand value)?  resume,TResult Function( SetSkin value)?  setSkin,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case StartLevel() when startLevel != null:
 return startLevel(_that);case ApplyBooster() when applyBooster != null:
-return applyBooster(_that);case PauseCommand() when pause != null:
+return applyBooster(_that);case SetOptions() when setOptions != null:
+return setOptions(_that);case PauseCommand() when pause != null:
 return pause(_that);case ResumeCommand() when resume != null:
 return resume(_that);case SetSkin() when setSkin != null:
 return setSkin(_that);case _:
@@ -82,12 +83,13 @@ return setSkin(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( StartLevel value)  startLevel,required TResult Function( ApplyBooster value)  applyBooster,required TResult Function( PauseCommand value)  pause,required TResult Function( ResumeCommand value)  resume,required TResult Function( SetSkin value)  setSkin,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( StartLevel value)  startLevel,required TResult Function( ApplyBooster value)  applyBooster,required TResult Function( SetOptions value)  setOptions,required TResult Function( PauseCommand value)  pause,required TResult Function( ResumeCommand value)  resume,required TResult Function( SetSkin value)  setSkin,}){
 final _that = this;
 switch (_that) {
 case StartLevel():
 return startLevel(_that);case ApplyBooster():
-return applyBooster(_that);case PauseCommand():
+return applyBooster(_that);case SetOptions():
+return setOptions(_that);case PauseCommand():
 return pause(_that);case ResumeCommand():
 return resume(_that);case SetSkin():
 return setSkin(_that);}
@@ -104,12 +106,13 @@ return setSkin(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( StartLevel value)?  startLevel,TResult? Function( ApplyBooster value)?  applyBooster,TResult? Function( PauseCommand value)?  pause,TResult? Function( ResumeCommand value)?  resume,TResult? Function( SetSkin value)?  setSkin,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( StartLevel value)?  startLevel,TResult? Function( ApplyBooster value)?  applyBooster,TResult? Function( SetOptions value)?  setOptions,TResult? Function( PauseCommand value)?  pause,TResult? Function( ResumeCommand value)?  resume,TResult? Function( SetSkin value)?  setSkin,}){
 final _that = this;
 switch (_that) {
 case StartLevel() when startLevel != null:
 return startLevel(_that);case ApplyBooster() when applyBooster != null:
-return applyBooster(_that);case PauseCommand() when pause != null:
+return applyBooster(_that);case SetOptions() when setOptions != null:
+return setOptions(_that);case PauseCommand() when pause != null:
 return pause(_that);case ResumeCommand() when resume != null:
 return resume(_that);case SetSkin() when setSkin != null:
 return setSkin(_that);case _:
@@ -129,11 +132,12 @@ return setSkin(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String levelId)?  startLevel,TResult Function( String boosterId)?  applyBooster,TResult Function()?  pause,TResult Function()?  resume,TResult Function( String skinId)?  setSkin,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String levelId)?  startLevel,TResult Function( String boosterId)?  applyBooster,TResult Function( bool sound,  bool haptics,  bool reduceMotion)?  setOptions,TResult Function()?  pause,TResult Function()?  resume,TResult Function( String skinId)?  setSkin,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case StartLevel() when startLevel != null:
 return startLevel(_that.levelId);case ApplyBooster() when applyBooster != null:
-return applyBooster(_that.boosterId);case PauseCommand() when pause != null:
+return applyBooster(_that.boosterId);case SetOptions() when setOptions != null:
+return setOptions(_that.sound,_that.haptics,_that.reduceMotion);case PauseCommand() when pause != null:
 return pause();case ResumeCommand() when resume != null:
 return resume();case SetSkin() when setSkin != null:
 return setSkin(_that.skinId);case _:
@@ -154,11 +158,12 @@ return setSkin(_that.skinId);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String levelId)  startLevel,required TResult Function( String boosterId)  applyBooster,required TResult Function()  pause,required TResult Function()  resume,required TResult Function( String skinId)  setSkin,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String levelId)  startLevel,required TResult Function( String boosterId)  applyBooster,required TResult Function( bool sound,  bool haptics,  bool reduceMotion)  setOptions,required TResult Function()  pause,required TResult Function()  resume,required TResult Function( String skinId)  setSkin,}) {final _that = this;
 switch (_that) {
 case StartLevel():
 return startLevel(_that.levelId);case ApplyBooster():
-return applyBooster(_that.boosterId);case PauseCommand():
+return applyBooster(_that.boosterId);case SetOptions():
+return setOptions(_that.sound,_that.haptics,_that.reduceMotion);case PauseCommand():
 return pause();case ResumeCommand():
 return resume();case SetSkin():
 return setSkin(_that.skinId);}
@@ -175,11 +180,12 @@ return setSkin(_that.skinId);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String levelId)?  startLevel,TResult? Function( String boosterId)?  applyBooster,TResult? Function()?  pause,TResult? Function()?  resume,TResult? Function( String skinId)?  setSkin,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String levelId)?  startLevel,TResult? Function( String boosterId)?  applyBooster,TResult? Function( bool sound,  bool haptics,  bool reduceMotion)?  setOptions,TResult? Function()?  pause,TResult? Function()?  resume,TResult? Function( String skinId)?  setSkin,}) {final _that = this;
 switch (_that) {
 case StartLevel() when startLevel != null:
 return startLevel(_that.levelId);case ApplyBooster() when applyBooster != null:
-return applyBooster(_that.boosterId);case PauseCommand() when pause != null:
+return applyBooster(_that.boosterId);case SetOptions() when setOptions != null:
+return setOptions(_that.sound,_that.haptics,_that.reduceMotion);case PauseCommand() when pause != null:
 return pause();case ResumeCommand() when resume != null:
 return resume();case SetSkin() when setSkin != null:
 return setSkin(_that.skinId);case _:
@@ -320,6 +326,78 @@ class _$ApplyBoosterCopyWithImpl<$Res>
   return _then(ApplyBooster(
 boosterId: null == boosterId ? _self.boosterId : boosterId // ignore: cast_nullable_to_non_nullable
 as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class SetOptions implements BridgeCommand {
+  const SetOptions({required this.sound, required this.haptics, required this.reduceMotion});
+  
+
+ final  bool sound;
+ final  bool haptics;
+ final  bool reduceMotion;
+
+/// Create a copy of BridgeCommand
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$SetOptionsCopyWith<SetOptions> get copyWith => _$SetOptionsCopyWithImpl<SetOptions>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is SetOptions&&(identical(other.sound, sound) || other.sound == sound)&&(identical(other.haptics, haptics) || other.haptics == haptics)&&(identical(other.reduceMotion, reduceMotion) || other.reduceMotion == reduceMotion));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,sound,haptics,reduceMotion);
+}
+
+@override
+String toString() {
+    return 'BridgeCommand.setOptions(sound: $sound, haptics: $haptics, reduceMotion: $reduceMotion)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $SetOptionsCopyWith<$Res> implements $BridgeCommandCopyWith<$Res> {
+  factory $SetOptionsCopyWith(SetOptions value, $Res Function(SetOptions) _then) = _$SetOptionsCopyWithImpl;
+@useResult
+$Res call({
+ bool sound, bool haptics, bool reduceMotion
+});
+
+
+
+
+}
+/// @nodoc
+class _$SetOptionsCopyWithImpl<$Res>
+    implements $SetOptionsCopyWith<$Res> {
+  _$SetOptionsCopyWithImpl(this._self, this._then);
+
+  final SetOptions _self;
+  final $Res Function(SetOptions) _then;
+
+/// Create a copy of BridgeCommand
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? sound = null,Object? haptics = null,Object? reduceMotion = null,}) {
+  return _then(SetOptions(
+sound: null == sound ? _self.sound : sound // ignore: cast_nullable_to_non_nullable
+as bool,haptics: null == haptics ? _self.haptics : haptics // ignore: cast_nullable_to_non_nullable
+as bool,reduceMotion: null == reduceMotion ? _self.reduceMotion : reduceMotion // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 
@@ -502,12 +580,13 @@ extension BridgeEventPatterns on BridgeEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( BridgeEventReady value)?  ready,TResult Function( BridgeEventCleared value)?  cleared,TResult Function( BridgeEventFailed value)?  failed,TResult Function( BridgeEventTelemetry value)?  telemetry,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( BridgeEventReady value)?  ready,TResult Function( BridgeEventCleared value)?  cleared,TResult Function( BridgeEventPauseRequested value)?  pauseRequested,TResult Function( BridgeEventFailed value)?  failed,TResult Function( BridgeEventTelemetry value)?  telemetry,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case BridgeEventReady() when ready != null:
 return ready(_that);case BridgeEventCleared() when cleared != null:
-return cleared(_that);case BridgeEventFailed() when failed != null:
+return cleared(_that);case BridgeEventPauseRequested() when pauseRequested != null:
+return pauseRequested(_that);case BridgeEventFailed() when failed != null:
 return failed(_that);case BridgeEventTelemetry() when telemetry != null:
 return telemetry(_that);case _:
   return orElse();
@@ -527,12 +606,13 @@ return telemetry(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( BridgeEventReady value)  ready,required TResult Function( BridgeEventCleared value)  cleared,required TResult Function( BridgeEventFailed value)  failed,required TResult Function( BridgeEventTelemetry value)  telemetry,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( BridgeEventReady value)  ready,required TResult Function( BridgeEventCleared value)  cleared,required TResult Function( BridgeEventPauseRequested value)  pauseRequested,required TResult Function( BridgeEventFailed value)  failed,required TResult Function( BridgeEventTelemetry value)  telemetry,}){
 final _that = this;
 switch (_that) {
 case BridgeEventReady():
 return ready(_that);case BridgeEventCleared():
-return cleared(_that);case BridgeEventFailed():
+return cleared(_that);case BridgeEventPauseRequested():
+return pauseRequested(_that);case BridgeEventFailed():
 return failed(_that);case BridgeEventTelemetry():
 return telemetry(_that);}
 }
@@ -548,12 +628,13 @@ return telemetry(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( BridgeEventReady value)?  ready,TResult? Function( BridgeEventCleared value)?  cleared,TResult? Function( BridgeEventFailed value)?  failed,TResult? Function( BridgeEventTelemetry value)?  telemetry,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( BridgeEventReady value)?  ready,TResult? Function( BridgeEventCleared value)?  cleared,TResult? Function( BridgeEventPauseRequested value)?  pauseRequested,TResult? Function( BridgeEventFailed value)?  failed,TResult? Function( BridgeEventTelemetry value)?  telemetry,}){
 final _that = this;
 switch (_that) {
 case BridgeEventReady() when ready != null:
 return ready(_that);case BridgeEventCleared() when cleared != null:
-return cleared(_that);case BridgeEventFailed() when failed != null:
+return cleared(_that);case BridgeEventPauseRequested() when pauseRequested != null:
+return pauseRequested(_that);case BridgeEventFailed() when failed != null:
 return failed(_that);case BridgeEventTelemetry() when telemetry != null:
 return telemetry(_that);case _:
   return null;
@@ -572,11 +653,12 @@ return telemetry(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String levelId)?  ready,TResult Function( String levelId)?  cleared,TResult Function( String levelId,  String reason)?  failed,TResult Function( String name,  Map<String, Object?> fields)?  telemetry,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String levelId)?  ready,TResult Function( String levelId,  int sparks)?  cleared,TResult Function()?  pauseRequested,TResult Function( String levelId,  String reason)?  failed,TResult Function( String name,  Map<String, Object?> fields)?  telemetry,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case BridgeEventReady() when ready != null:
 return ready(_that.levelId);case BridgeEventCleared() when cleared != null:
-return cleared(_that.levelId);case BridgeEventFailed() when failed != null:
+return cleared(_that.levelId,_that.sparks);case BridgeEventPauseRequested() when pauseRequested != null:
+return pauseRequested();case BridgeEventFailed() when failed != null:
 return failed(_that.levelId,_that.reason);case BridgeEventTelemetry() when telemetry != null:
 return telemetry(_that.name,_that.fields);case _:
   return orElse();
@@ -596,11 +678,12 @@ return telemetry(_that.name,_that.fields);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String levelId)  ready,required TResult Function( String levelId)  cleared,required TResult Function( String levelId,  String reason)  failed,required TResult Function( String name,  Map<String, Object?> fields)  telemetry,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String levelId)  ready,required TResult Function( String levelId,  int sparks)  cleared,required TResult Function()  pauseRequested,required TResult Function( String levelId,  String reason)  failed,required TResult Function( String name,  Map<String, Object?> fields)  telemetry,}) {final _that = this;
 switch (_that) {
 case BridgeEventReady():
 return ready(_that.levelId);case BridgeEventCleared():
-return cleared(_that.levelId);case BridgeEventFailed():
+return cleared(_that.levelId,_that.sparks);case BridgeEventPauseRequested():
+return pauseRequested();case BridgeEventFailed():
 return failed(_that.levelId,_that.reason);case BridgeEventTelemetry():
 return telemetry(_that.name,_that.fields);}
 }
@@ -616,11 +699,12 @@ return telemetry(_that.name,_that.fields);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String levelId)?  ready,TResult? Function( String levelId)?  cleared,TResult? Function( String levelId,  String reason)?  failed,TResult? Function( String name,  Map<String, Object?> fields)?  telemetry,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String levelId)?  ready,TResult? Function( String levelId,  int sparks)?  cleared,TResult? Function()?  pauseRequested,TResult? Function( String levelId,  String reason)?  failed,TResult? Function( String name,  Map<String, Object?> fields)?  telemetry,}) {final _that = this;
 switch (_that) {
 case BridgeEventReady() when ready != null:
 return ready(_that.levelId);case BridgeEventCleared() when cleared != null:
-return cleared(_that.levelId);case BridgeEventFailed() when failed != null:
+return cleared(_that.levelId,_that.sparks);case BridgeEventPauseRequested() when pauseRequested != null:
+return pauseRequested();case BridgeEventFailed() when failed != null:
 return failed(_that.levelId,_that.reason);case BridgeEventTelemetry() when telemetry != null:
 return telemetry(_that.name,_that.fields);case _:
   return null;
@@ -702,10 +786,11 @@ as String,
 
 
 class BridgeEventCleared implements BridgeEvent {
-  const BridgeEventCleared({required this.levelId});
+  const BridgeEventCleared({required this.levelId, required this.sparks});
   
 
  final  String levelId;
+ final  int sparks;
 
 /// Create a copy of BridgeEvent
 /// with the given fields replaced by the non-null parameter values.
@@ -717,18 +802,18 @@ $BridgeEventClearedCopyWith<BridgeEventCleared> get copyWith => _$BridgeEventCle
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is BridgeEventCleared&&(identical(other.levelId, levelId) || other.levelId == levelId));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is BridgeEventCleared&&(identical(other.levelId, levelId) || other.levelId == levelId)&&(identical(other.sparks, sparks) || other.sparks == sparks));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,levelId);
+    return Object.hash(runtimeType,levelId,sparks);
 }
 
 @override
 String toString() {
-    return 'BridgeEvent.cleared(levelId: $levelId)';
+    return 'BridgeEvent.cleared(levelId: $levelId, sparks: $sparks)';
 }
 
 
@@ -739,7 +824,7 @@ abstract mixin class $BridgeEventClearedCopyWith<$Res> implements $BridgeEventCo
   factory $BridgeEventClearedCopyWith(BridgeEventCleared value, $Res Function(BridgeEventCleared) _then) = _$BridgeEventClearedCopyWithImpl;
 @useResult
 $Res call({
- String levelId
+ String levelId, int sparks
 });
 
 
@@ -756,15 +841,48 @@ class _$BridgeEventClearedCopyWithImpl<$Res>
 
 /// Create a copy of BridgeEvent
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? levelId = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? levelId = null,Object? sparks = null,}) {
   return _then(BridgeEventCleared(
 levelId: null == levelId ? _self.levelId : levelId // ignore: cast_nullable_to_non_nullable
-as String,
+as String,sparks: null == sparks ? _self.sparks : sparks // ignore: cast_nullable_to_non_nullable
+as int,
   ));
 }
 
 
 }
+
+/// @nodoc
+
+
+class BridgeEventPauseRequested implements BridgeEvent {
+  const BridgeEventPauseRequested();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is BridgeEventPauseRequested);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+    return 'BridgeEvent.pauseRequested()';
+}
+
+
+}
+
+
+
 
 /// @nodoc
 

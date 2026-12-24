@@ -11,6 +11,11 @@ sealed class BridgeCommand with _$BridgeCommand {
   const factory BridgeCommand.startLevel({required String levelId}) = StartLevel;
   const factory BridgeCommand.applyBooster({required String boosterId}) =
       ApplyBooster;
+  const factory BridgeCommand.setOptions({
+    required bool sound,
+    required bool haptics,
+    required bool reduceMotion,
+  }) = SetOptions;
   const factory BridgeCommand.pause() = PauseCommand;
   const factory BridgeCommand.resume() = ResumeCommand;
   const factory BridgeCommand.setSkin({required String skinId}) = SetSkin;
@@ -19,8 +24,11 @@ sealed class BridgeCommand with _$BridgeCommand {
 @freezed
 sealed class BridgeEvent with _$BridgeEvent {
   const factory BridgeEvent.ready({required String levelId}) = BridgeEventReady;
-  const factory BridgeEvent.cleared({required String levelId}) =
-      BridgeEventCleared;
+  const factory BridgeEvent.cleared({
+    required String levelId,
+    required int sparks,
+  }) = BridgeEventCleared;
+  const factory BridgeEvent.pauseRequested() = BridgeEventPauseRequested;
   const factory BridgeEvent.failed({
     required String levelId,
     required String reason,
@@ -41,6 +49,12 @@ String encodeBridgeCommand(BridgeCommand command) {
       'command': 'apply_booster',
       'booster_id': boosterId,
     },
+    SetOptions(:final sound, :final haptics, :final reduceMotion) => {
+      'command': 'set_options',
+      'sound': sound,
+      'haptics': haptics,
+      'reduce_motion': reduceMotion,
+    },
     PauseCommand() => {'command': 'pause'},
     ResumeCommand() => {'command': 'resume'},
     SetSkin(:final skinId) => {'command': 'set_skin', 'skin_id': skinId},
@@ -56,7 +70,11 @@ BridgeEvent? decodeBridgeEvent(String raw) {
   final body = Map<String, Object?>.from(parsed);
   return switch (body['event']) {
     'ready' => BridgeEvent.ready(levelId: _string(body['level_id'])),
-    'cleared' => BridgeEvent.cleared(levelId: _string(body['level_id'])),
+    'cleared' => BridgeEvent.cleared(
+      levelId: _string(body['level_id']),
+      sparks: (body['sparks'] as num?)?.toInt() ?? 0,
+    ),
+    'pause_requested' => const BridgeEvent.pauseRequested(),
     'failed' => BridgeEvent.failed(
       levelId: _string(body['level_id']),
       reason: _string(body['reason']),

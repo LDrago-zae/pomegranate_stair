@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io' show Platform;
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_godot/flutter_godot.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -26,6 +27,9 @@ final godotTransportProvider = Provider<GodotTransport>(
 GodotTransport openLiveGodotTransport() {
   if (!kIsWeb && Platform.isAndroid) {
     return FlutterGodotTransport();
+  }
+  if (!kIsWeb && Platform.isIOS) {
+    return IosGodotTransport();
   }
   return const InactiveGodotTransport();
 }
@@ -64,4 +68,26 @@ final class FlutterGodotTransport implements GodotTransport {
     await _subscription?.cancel();
     await _events.close();
   }
+}
+
+/// Talks to `ios/Runner/GodotEmbed.swift` over the channel names the Android
+/// plugin uses.
+final class IosGodotTransport implements GodotTransport {
+  static const _methods = MethodChannel('flutter_godot_method');
+  static const _events = EventChannel('flutter_godot_event');
+
+  late final Stream<String> _stream = _events
+      .receiveBroadcastStream()
+      .where((event) => event is Map && event['type'] == 'takeString')
+      .map((event) => '${(event as Map)['data']}');
+
+  @override
+  Stream<String> get events => _stream;
+
+  @override
+  Future<void> send(String json) =>
+      _methods.invokeMethod<void>('sendData2Godot', {'data': json});
+
+  @override
+  Future<void> close() async {}
 }
